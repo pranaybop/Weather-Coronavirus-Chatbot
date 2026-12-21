@@ -25,6 +25,7 @@ public class CoronaData {
 		return countrypop;
 	}
 	public void setCountrypop(int countrypop) {
+		this.countrypop = countrypop;
 		this.population = NumberFormat.getIntegerInstance().format(countrypop);
 	}
 	
@@ -33,7 +34,7 @@ public class CoronaData {
 	}
 	
 	public void setConfirmed(int confirmed) {
-		
+		this.confirmed = confirmed;
 		this.confirmedCases = NumberFormat.getIntegerInstance().format(confirmed);
 	}
 	
@@ -42,6 +43,7 @@ public class CoronaData {
 	}
 	
 	public void setDeaths(int deaths) {
+		this.deaths = deaths;
 		this.deathCases = NumberFormat.getIntegerInstance().format(deaths);
 	}
 	

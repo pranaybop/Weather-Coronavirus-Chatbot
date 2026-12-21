@@ -83,10 +83,12 @@ public class MyBotMain extends PircBot {
                     sendMessage(channel, "Sorry, there is an error with the weather API.");
                 }
             }
-            // Convert weather data to a string
-            String weather = data.toString();
-            // Output weather message
-            sendMessage(channel, weather);
+            // Convert weather data to a string only if a request succeeded
+            if (data != null) {
+                String weather = data.toString();
+                // Output weather message
+                sendMessage(channel, weather);
+            }
         }
         
         if(message.contains("coronavirus") | (message.contains("statistics"))) {
@@ -122,10 +124,11 @@ public class MyBotMain extends PircBot {
                     sendMessage(channel, "Sorry, there is an error with the Coronavirus API.");
                 }
             }
-            // Convert corona data to a string
-            String corona = data1.toString();
-            // Output weather message
-            sendMessage(channel, corona);
+            // Convert corona data to a string only if a request succeeded
+            if (data1 != null) {
+                String corona = data1.toString();
+                sendMessage(channel, corona);
+            }
         }
         
         if(message.contains("quitbot")) {
@@ -159,13 +162,12 @@ public class MyBotMain extends PircBot {
         try {
             // Attempt to connect to the server
             bot.connect(server);
+            // If we connected, then join the channel
+            bot.joinChannel(channel);
+            bot.sendMessage(channel, "Hi, I am a chatbot created by Pranay Boppana");
         } catch (Exception e) {
             // Could not connect
             System.out.printf("Failed to connect to %s\n", server);
-        } finally {
-            // If we connected, the join the server
-            bot.joinChannel(channel);
-            bot.sendMessage(channel, "Hi, I am a chatbot created by Pranay Boppana");
         }
     }
 
